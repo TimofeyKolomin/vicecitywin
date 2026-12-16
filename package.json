@@ -1,0 +1,52 @@
+{
+  "name": "vice-city-3d-top88",
+  "version": "5.0.0",
+  "description": "Grand Theft Auto VI - Vice City 3D Top 88 Edition",
+  "author": "TimofeyKolomin",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-win": "electron-builder --win --x64 --publish never",
+    "build-mac": "electron-builder --mac --universal --publish never",
+    "cap-sync": "npx cap sync android"
+  },
+  "build": {
+    "appId": "com.vicecity3d.top88",
+    "productName": "GrandTheftAutoVI_ViceCity_Top88",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
